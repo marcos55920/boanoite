@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tela Inicial</title>
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonte Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Quicksand", sans-serif;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #ffb3d9 0%, #ffc9e6 50%, #ffd9f0 100%);
+      }
+
+      .button-hover-effect {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .button-hover-effect:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(255, 255, 255, 0.3);
+      }
+
+      .button-hover-effect:active {
+        transform: translateY(0);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .text-shadow {
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 24px;
+        opacity: 0.8;
+        animation: floatHeart 6s ease-in-out infinite;
+      }
+
+      @keyframes floatHeart {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.8;
+        }
+        50% {
+          transform: translateY(-50%) rotate(15deg);
+          opacity: 0.8;
+        }
+        90% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-100%) rotate(0deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="h-full m-0 p-0">
+    <div
+      id="app-container"
+      class="gradient-bg h-screen w-full flex items-center justify-center overflow-auto"
+    >
+      <!-- Tela Inicial -->
+      <div id="initial-screen" class="text-center px-4 sm:px-8 fade-in">
+        <p
+          id="subtitle"
+          class="mb-8 sm:mb-12 text-shadow"
+          style="font-size: 20px; font-weight: 400; color: #ffffff"
+        >
+          Oi Jururu, boa noite. clique em iniciar
+        </p>
+        <button
+          id="start-button"
+          class="button-hover-effect px-8 sm:px-12 py-3 sm:py-4 rounded-full font-semibold"
+          style="
+            font-size: 18px;
+            background-color: #ffffff;
+            color: #ff69b4;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+          "
+        >
+          Iniciar
+        </button>
+      </div>
+
+      <!-- Segunda Tela -->
+      <div
+        id="second-screen"
+        class="text-center px-4 sm:px-8 fade-in"
+        style="display: none"
+      >
+        <p
+          id="love-message"
+          class="text-shadow mb-8 sm:mb-12"
+          style="font-size: 26px; font-weight: 600; color: #ffffff"
+        >
+          Já disse que te amo hoje?
+        </p>
+        <button
+          id="advance-button-1"
+          class="button-hover-effect px-8 sm:px-12 py-3 sm:py-4 rounded-full font-semibold"
+          style="
+            font-size: 18px;
+            background-color: #ffffff;
+            color: #ff69b4;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+          "
+        >
+          Avançar
+        </button>
+      </div>
+
+      <!-- Terceira Tela -->
+      <div
+        id="third-screen"
+        class="text-center px-4 sm:px-8 fade-in"
+        style="display: none"
+      >
+        <p
+          id="third-message"
+          class="text-shadow mb-8 sm:mb-12"
+          style="
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.6;
+          "
+        >
+          Se não, Eu te amo. Terceira vez viu. Duas na praça e uma hoje.
+        </p>
+        <button
+          id="advance-button-2"
+          class="button-hover-effect px-8 sm:px-12 py-3 sm:py-4 rounded-full font-semibold"
+          style="
+            font-size: 18px;
+            background-color: #ffffff;
+            color: #ff69b4;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+          "
+        >
+          Avançar
+        </button>
+      </div>
+
+      <!-- Quarta Tela -->
+      <div
+        id="fourth-screen"
+        class="text-center px-4 sm:px-8 fade-in"
+        style="display: none; max-width: 800px"
+      >
+        <p
+          id="fourth-message"
+          class="text-shadow mb-8 sm:mb-12"
+          style="
+            font-size: 22px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.6;
+          "
+        >
+          A minha frase favorita é: O maior desejo da boca é o beijo. Teu beijo,
+          como diz o poema, desperta o desejo e assanha um lugar que tenho que
+          disfarçar para sair de onde estou com você.
+        </p>
+        <button
+          id="advance-button-3"
+          class="button-hover-effect px-8 sm:px-12 py-3 sm:py-4 rounded-full font-semibold"
+          style="
+            font-size: 18px;
+            background-color: #ffffff;
+            color: #ff69b4;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+          "
+        >
+          Avançar
+        </button>
+      </div>
+
+      <!-- Quinta Tela -->
+      <div
+        id="fifth-screen"
+        class="text-center px-4 sm:px-8 fade-in"
+        style="display: none; max-width: 800px"
+      >
+        <p
+          id="fifth-message"
+          class="text-shadow mb-8 sm:mb-12"
+          style="
+            font-size: 22px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.6;
+          "
+        >
+          Cuida da dor nas costas, espero que o pilates tenha ajudado. Dorme bem
+          viu, até amanhã sem falta, olha que sou chato vc sabe. Boa noite.
+        </p>
+        <button
+          id="advance-button-4"
+          class="button-hover-effect px-8 sm:px-12 py-3 sm:py-4 rounded-full font-semibold"
+          style="
+            font-size: 18px;
+            background-color: #ffffff;
+            color: #ff69b4;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+          "
+        >
+          Avançar
+        </button>
+      </div>
+
+      <!-- Tela Final - Corações -->
+      <div
+        id="final-screen"
+        class="w-full h-full"
+        style="display: none; position: relative; overflow: hidden"
+      ></div>
+    </div>
+
+    <script>
+      // Botões: navegação entre telas
+      document
+        .getElementById("start-button")
+        .addEventListener("click", function () {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            document.getElementById("initial-screen").style.display = "none";
+            document.getElementById("second-screen").style.display = "block";
+          }, 150);
+        });
+
+      document
+        .getElementById("advance-button-1")
+        .addEventListener("click", function () {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            document.getElementById("second-screen").style.display = "none";
+            document.getElementById("third-screen").style.display = "block";
+          }, 150);
+        });
+
+      document
+        .getElementById("advance-button-2")
+        .addEventListener("click", function () {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            document.getElementById("third-screen").style.display = "none";
+            document.getElementById("fourth-screen").style.display = "block";
+          }, 150);
+        });
+
+      document
+        .getElementById("advance-button-3")
+        .addEventListener("click", function () {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            document.getElementById("fourth-screen").style.display = "none";
+            document.getElementById("fifth-screen").style.display = "block";
+          }, 150);
+        });
+
+      document
+        .getElementById("advance-button-4")
+        .addEventListener("click", function () {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            document.getElementById("fifth-screen").style.display = "none";
+            document.getElementById("final-screen").style.display = "block";
+            createHearts();
+          }, 150);
+        });
+
+      // Corações animados
+      function createHearts() {
+        const finalScreen = document.getElementById("final-screen");
+        const heartSymbols = ["💕", "💗", "💖", "💝", "💘", "❤️"];
+
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.textContent =
+              heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.animationDelay = Math.random() * 2 + "s";
+            heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+            finalScreen.appendChild(heart);
+          }, i * 200);
+        }
+      }
+    </script>
+  </body>
+</html>
